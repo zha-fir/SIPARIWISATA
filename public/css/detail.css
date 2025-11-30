@@ -1,0 +1,358 @@
+/* ======================= */
+/*     GLOBAL STYLES       */
+/* ======================= */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #dfeeff, #ffffff);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Container Halaman */
+.detail-container {
+    max-width: 1100px;
+    margin: 120px auto;
+    padding: 20px;
+}
+
+/* Judul */
+.title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1c1c1e;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ======================= */
+/*     LIQUID GLASS BOX    */
+/* ======================= */
+
+.glass-box {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+/* ======================= */
+/*     GAMBAR UTAMA        */
+/* ======================= */
+
+.main-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin-bottom: 25px;
+}
+
+/* Lokasi */
+.location {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.location a {
+    color: #007aff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.location a:hover {
+    text-decoration: underline;
+}
+
+/* Deskripsi */
+.desc {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ======================= */
+/*         GALERI          */
+/* ======================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    transition: transform .3s;
+}
+
+.gallery-img:hover {
+    transform: scale(1.04);
+}
+
+/* ======================= */
+/*         ULASAN          */
+/* ======================= */
+
+.review-box {
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.review-box strong {
+    font-size: 1.1rem;
+    color: #1c1c1e;
+}
+
+.rating {
+    float: right;
+    color: #f5b500;
+    font-weight: 600;
+}
+
+/* ======================= */
+/*      FORM ULASAN        */
+/* ======================= */
+
+form .form-group label {
+    font-weight: 600;
+}
+
+form .form-control {
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+form button {
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: #007aff;
+    border: none;
+    color: white;
+    box-shadow: 0 6px 16px rgba(0,122,255,0.3);
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: #0060d6;
+    box-shadow: 0 6px 16px rgba(0,122,255,0.5);
+}
+
+/* ======================= */
+/*      RESPONSIVE         */
+/* ======================= */
+
+@media (max-width: 768px) {
+    .main-image {
+        height: 250px;
+    }
+    .title {
+        font-size: 2.2rem;
+    }
+}
+
+/* General Wrapper */
+.detail-wrapper {
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+}
+
+/* Title */
+.detail-title {
+    font-size: 2.4rem;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.45);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    padding: 20px;
+    margin-bottom: 25px;
+    animation: fadeSlideUp 0.7s ease;
+}
+
+/* Main Image */
+.detail-main-image-box {
+    padding: 0;
+    overflow: hidden;
+}
+
+.detail-main-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Info Section */
+.detail-info-box {
+    font-size: 1.05rem;
+}
+
+.detail-location a {
+    color: #007AFF;
+    font-weight: 600;
+}
+
+.detail-desc {
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 1.8rem;
+    margin: 25px 0 15px;
+    font-weight: 700;
+}
+
+/* Galeri */
+.gallery-box {
+    padding: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+/* Review Section */
+.review-box-container {
+    padding: 20px;
+}
+
+.review-card {
+    margin-bottom: 15px;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* Form Ulasan */
+.form-ulasan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-submit-ulasan {
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: #007AFF;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-submit-ulasan:hover {
+    background: #005BBB;
+}
+
+/* Keyframes */
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+/* Fullscreen Viewer */
+.viewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.viewer.hidden {
+    display: none;
+}
+
+.viewer img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+.close-viewer {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    transform: translateY(-50%);
+    border-radius: 8px;
+    backdrop-filter: blur(6px);
+}
+
+.prev { left: 30px; }
+.next { right: 30px; }
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+
