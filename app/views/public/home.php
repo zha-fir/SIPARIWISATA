@@ -4,499 +4,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Informasi Pariwisata Daerah - Liquid Glass</title>
-    <!-- Memuat Font Poppins (pengganti yang elegan untuk SF Pro Display) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <style>
-    /* ----------------------- VARIABEL & GLOBAL STYLING ----------------------- */
-    :root {
-        --primary-blue: #007aff;
-        /* Biru Apple yang elegan */
-        --light-blue: #e0f7fa;
-        /* Biru langit lembut */
-        --dark-gray: #4a4a4a;
-        /* Untuk teks utama */
-        --soft-white: #ffffff;
-        --soft-bg-color: #f0f8ff;
-        /* Off-white / Biru muda sangat lembut */
-
-        /* Glassmorphism Configuration */
-        --glass-blur: 20px;
-        --glass-transparency: rgba(255, 255, 255, 0.25);
-        /* Sangat transparan */
-        --glass-border: rgba(255, 255, 255, 0.6);
-        /* Border putih halus */
-        --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-        /* Bayangan lembut */
-    }
-
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        /* Kurva transisi iOS-like */
-    }
-
-    body {
-        font-family: 'Poppins', sans-serif;
-        line-height: 1.6;
-        color: var(--dark-gray);
-        min-height: 100vh;
-        background: linear-gradient(180deg, var(--soft-bg-color) 0%, var(--soft-white) 100%);
-        overflow-x: hidden;
-    }
-
-    .container {
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-    }
-
-    /* ----------------------- GLASSMORHPISM CLASS (Reusable) ----------------------- */
-    .glass-element {
-        background: var(--glass-transparency);
-        backdrop-filter: blur(var(--glass-blur));
-        -webkit-backdrop-filter: blur(var(--glass-blur));
-        border: 1px solid var(--glass-border);
-        border-radius: 16px;
-        box-shadow: var(--glass-shadow);
-        z-index: 1;
-        /* Penting untuk tumpukan visual */
-    }
-
-    /* ----------------------- HEADER & NAVIGASI ----------------------- */
-    header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        padding: 1rem 0;
-        z-index: 100;
-    }
-
-    .navbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.75rem 2rem;
-        margin: 0.5rem auto;
-        max-width: 90%;
-        transition: background 0.3s, padding 0.3s, box-shadow 0.3s;
-    }
-
-    /* Navbar Saat di-scroll (Lebih solid dan lebih buram) */
-    .navbar.scrolled {
-        background-color: rgba(255, 255, 255, 0.7);
-        /* Sedikit lebih solid */
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        padding: 0.5rem 2rem;
-    }
-
-    .logo {
-        font-size: 1.6rem;
-        font-weight: 600;
-        text-decoration: none;
-        color: var(--dark-gray);
-    }
-
-    .nav-links {
-        display: flex;
-        list-style: none;
-        align-items: center;
-    }
-
-    .nav-links a {
-        color: var(--dark-gray);
-        text-decoration: none;
-        font-weight: 500;
-        padding: 0.5rem 1rem;
-        margin-left: 0.5rem;
-        border-radius: 10px;
-        position: relative;
-    }
-
-    .nav-links a:hover {
-        color: var(--primary-blue);
-        background-color: rgba(0, 122, 255, 0.05);
-    }
-
-    /* Auth Buttons (iOS Style) */
-    .auth-links a {
-        font-weight: 600;
-        margin-left: 1rem;
-        padding: 0.5rem 1.25rem;
-    }
-
-    .auth-links .btn-login {
-        border: 1px solid rgba(0, 122, 255, 0.3);
-        color: var(--primary-blue);
-    }
-
-    .auth-links .btn-register {
-        background-color: var(--primary-blue);
-        color: var(--soft-white);
-        box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2);
-    }
-
-    .auth-links .btn-register:hover {
-        opacity: 0.9;
-    }
-
-
-    /* ----------------------- HERO SECTION ----------------------- */
-    .hero {
-        height: 90vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        /* Latar belakang gradasi lembut */
-        background: linear-gradient(135deg, var(--soft-bg-color) 0%, var(--light-blue) 100%);
-        padding-top: 5rem;
-    }
-
-    .hero-content {
-        max-width: 800px;
-        padding: 2rem;
-        opacity: 0;
-        transform: translateY(20px);
-        animation: fadeIn 1s forwards 0.5s;
-    }
-
-    @keyframes fadeIn {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .hero h1 {
-        font-size: clamp(2.5rem, 5vw, 4rem);
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        color: #1c1c1e;
-        /* Hampir hitam, khas iOS */
-    }
-
-    .hero p {
-        font-size: 1.25rem;
-        margin-bottom: 3rem;
-        color: var(--dark-gray);
-    }
-
-    /* iOS-Style Button (Transparan Glass) */
-    .btn-jelajahi {
-        padding: 1rem 3rem;
-        font-size: 1.1rem;
-        font-weight: 600;
-        text-decoration: none;
-        cursor: pointer;
-
-        /* Glass properties untuk tombol */
-        background: rgba(255, 255, 255, 0.5);
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.7);
-        border-radius: 50px;
-
-        color: var(--dark-gray);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-jelajahi:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(0, 122, 255, 0.15);
-        background: rgba(255, 255, 255, 0.8);
-    }
-
-    /* ----------------------- HIGHLIGHT SECTION (KARTU) ----------------------- */
-    .highlight-section {
-        padding: 8rem 0;
-        text-align: center;
-        background-color: var(--soft-white);
-    }
-
-    .highlight-section h2 {
-        font-size: 2.2rem;
-        color: var(--dark-gray);
-        margin-bottom: 1rem;
-    }
-
-    .highlight-section>p {
-        color: var(--dark-gray);
-        margin-bottom: 4rem;
-    }
-
-    .card-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        justify-content: center;
-    }
-
-    .card {
-        padding: 2rem;
-        text-align: left;
-        overflow: hidden;
-        transform: translateY(20px);
-        opacity: 0;
-        animation: cardFadeIn 0.8s forwards;
-    }
-
-    .card:nth-child(1) {
-        animation-delay: 0.2s;
-    }
-
-    .card:nth-child(2) {
-        animation-delay: 0.4s;
-    }
-
-    .card:nth-child(3) {
-        animation-delay: 0.6s;
-    }
-
-    @keyframes cardFadeIn {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .card img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 10px;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
-
-    .card h3 {
-        font-size: 1.4rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        color: var(--dark-gray);
-    }
-
-    .card p {
-        font-size: 0.95rem;
-        margin-bottom: 1.5rem;
-        color: rgba(74, 74, 74, 0.9);
-    }
-
-    .card .card-link {
-        display: inline-block;
-        padding: 0.5rem 1rem;
-        background-color: var(--primary-blue);
-        color: var(--soft-white);
-        text-decoration: none;
-        font-weight: 500;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        box-shadow: 0 2px 5px rgba(0, 122, 255, 0.2);
-    }
-
-    .card .card-link:hover {
-        opacity: 0.9;
-    }
-
-    /* ----------------------- FOOTER ----------------------- */
-    footer {
-        padding: 2rem 0;
-        /* Footer Glassmorphism minimalis */
-        background: rgba(255, 255, 255, 0.5);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-top: 1px solid rgba(255, 255, 255, 0.8);
-        text-align: center;
-        font-size: 0.85rem;
-        color: var(--dark-gray);
-    }
-
-    footer p {
-        margin: 0.25rem 0;
-        color: rgba(74, 74, 74, 0.8);
-    }
-
-    /* ----------------------- RESPONSIVENESS ----------------------- */
-    @media (max-width: 768px) {
-        .navbar {
-            flex-direction: column;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-        }
-
-        .nav-links {
-            margin-top: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .nav-links a {
-            margin: 0.25rem;
-        }
-
-        .auth-links {
-            margin-top: 1rem;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-        }
-    }
-    </style>
+    <title>Jelajahi Dunia - SIPARIWISATA</title>
+    <!-- Font: Plus Jakarta Sans for that modern geometric look -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="public/css/landing.css">
 </head>
 
 <body>
 
-    <!-- Header dengan Glassmorphism Navbar -->
-    <header>
-        <div class="container navbar glass-element" id="main-navbar">
-            <a href="#" class="logo">PARIWISATA DAERAH</a>
-            <nav>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="nav-container">
+                <a href="index.php" class="logo">
+                    <i class="far fa-circle"></i> SIPARIWISATA
+                </a>
+                
                 <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
+                    <li><a href="?c=Home&m=index">Beranda</a></li>
                     <li><a href="?c=Home&m=destinasi">Destinasi</a></li>
-                    <li class="auth-links">
-                        <a href="?c=Auth&m=login" class="btn-login">Login</a>
-                        <a href="?c=Auth&m=register" class="btn-register">Registrasi</a>
-                    </li>
+                    <li><a href="?c=Home&m=kategori">Kategori</a></li>
+
                 </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Hero Section dengan Background Gradasi Lembut -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Selamat Datang di Sistem Informasi Pariwisata Daerah</h1>
-            <p>Jelajahi pesona tersembunyi kepulauan nusantara dengan antarmuka yang bersih dan futuristik.</p>
-            <a href="#destinasi" class="btn-jelajahi">Jelajahi Wisata</a>
-        </div>
-    </section>
+                <div class="nav-actions">
+                    <?php if(isset($_SESSION['pengguna_id'])): ?>
+                        <a href="?c=Auth&m=logout" class="btn-black">Keluar</a>
+                    <?php else: ?>
+                        <a href="?c=Auth&m=login" class="btn-black">Masuk</a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </header>
 
-    <!-- Highlight Section: Tiga Kartu Unggulan Liquid Glass -->
-    <section id="destinasi" class="highlight-section">
-        <div class="container">
-            <h2>Pilihan Utama Kami</h2>
-            <p>Temukan destinasi berdasarkan kategori minat Anda.</p>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-left">
+                <div class="hero-text">
+                    <h1>
+                        <div>JELAJAHI</div> 
+                        <div class="hero-row-center">
+                            <span class="orange-pill"><i class="fas fa-arrow-right"></i></span>
+                            <span>DUNIA</span>
+                        </div>
+                    </h1>
+                </div>
+                
+                <div class="hero-desc">
+                    <div class="flower-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="desc-text">
+                        Bepergian adalah pergerakan orang antara lokasi geografis yang jauh. Perjalanan dapat dilakukan dengan berjalan kaki, sepeda, mobil, kereta api, perahu, bus, pesawat terbang, kapal atau cara lain.
+                    </div>
+                </div>
+            </div>
 
-            <div class="card-grid">
+            <div class="hero-image-container">
+                <!-- Fallback to placeholder if upload doesn't exist, but try to use a nice beach image -->
+                <img src="https://images.unsplash.com/photo-1540206351-d6465b3ac5c1?q=80&w=2064&auto=format&fit=crop" class="arch-image" alt="Beach Header">
+                <!-- Decorative curved text effect (CSS only approximation) -->
+                <div class="curved-text"></div>
+            </div>
+        </section>
+
+        <!-- STATS BAR -->
+        
+
+        <!-- DISCOVER GRID -->
+        <section class="discover-section">
+            <h2 class="section-title">Jelajahi Dunia</h2>
+
+            <div class="dest-grid">
                 <?php foreach ($highlight as $h): ?>
-                <div class="card glass-element">
-                    <img src="uploads/<?= $h['gambar_utama']; ?>" alt="<?= $h['nama_tempat']; ?>">
+                <div class="dest-card">
+                    <img src="uploads/<?= $h['gambar_utama']; ?>" alt="<?= htmlspecialchars($h['nama_tempat']); ?>" class="dest-img">
+                    
+                    <div class="dest-content">
+                        <div class="location-tag">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Indonesia</span>
+                        </div>
+                        <h3 class="dest-title"><?= htmlspecialchars($h['nama_tempat']); ?></h3>
+                        
+                        <div class="price-btn">
 
-                    <h3><?= htmlspecialchars($h['nama_tempat']); ?></h3>
-
-                    <p><?= substr(htmlspecialchars($h['deskripsi']), 0, 120); ?>...</p>
-
-                    <a href="?c=Home&m=detail&id=<?= $h['id']; ?>" class="card-link">
-                        Lihat Selengkapnya
-                    </a>
+                            <a href="?c=Home&m=detail&id=<?= $h['id']; ?>" class="btn-detail">
+                                Lihat Detail <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
                 <?php endforeach; ?>
+
+                <!-- Example filler if database has few items -->
+                <?php if(count($highlight) < 3): ?>
+                <div class="dest-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800" alt="Cinque Terre" class="dest-img">
+                    <div class="dest-content">
+                        <div class="location-tag">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Italia</span>
+                        </div>
+                        <h3 class="dest-title">Puncak Frostveil</h3>
+                        <div class="price-btn">
+
+                            <a href="#" class="btn-detail">Lihat Detail <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <?php endif; ?>
             </div>
-        </div>
-    </section>
+        </section>
+        
+        <br><br><br>
 
-    <?php
-function getKategoriIcon($nama) {
-    $nama = strtolower($nama);
+    </div>
 
-    if (strpos($nama, 'pantai') !== false) return "🏖️";
-    if (strpos($nama, 'gunung') !== false) return "⛰️";
-    if (strpos($nama, 'budaya') !== false) return "🏛️";
-    if (strpos($nama, 'air') !== false) return "💧";
-    if (strpos($nama, 'religi') !== false) return "🕌";
-    if (strpos($nama, 'kuliner') !== false) return "🍽️";
-    if (strpos($nama, 'alam') !== false) return "🌿";
-    if (strpos($nama, 'rekreasi') !== false) return "🎡";
+    <!-- FOOTER -->
+    <footer style="background: #1a1a1a; color: white; padding: 4rem 2rem; margin-top: 4rem; border-radius: 40px 40px 0 0;">
+        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3rem;">
+            
+            <div style="flex: 1; min-width: 250px;">
+                <div class="logo" style="color: white; margin-bottom: 1.5rem;">
+                    <i class="far fa-circle"></i> SIPARIWISATA
+                </div>
+                <p style="color: #999; line-height: 1.6;">
+                    Menjelajahi keindahan alam dan budaya Indonesia dengan pengalaman terbaik. Temukan destinasi impian Anda bersama kami.
+                </p>
+            </div>
 
-    return "📍"; // default
-}
-?>
+            <div style="flex: 1; min-width: 200px;">
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem;">Tautan</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.8rem;"><a href="?c=Home&m=index" style="color: #999; text-decoration: none;">Beranda</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="?c=Home&m=destinasi" style="color: #999; text-decoration: none;">Destinasi</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="?c=Home&m=kategori" style="color: #999; text-decoration: none;">Kategori</a></li>
+                </ul>
+            </div>
 
-
-    <!-- ============================== -->
-    <!--        KATEGORI WISATA         -->
-    <!-- ============================== -->
-    <section id="kategori" class="highlight-section">
-        <div class="container">
-            <h2>Kategori Wisata</h2>
-            <p>Pilih kategori wisata berdasarkan jenis destinasi yang Anda cari.</p>
-
-            <div class="kategori-grid">
-                <?php foreach ($kategori as $k): ?>
-                <a href="?c=Home&m=kategori&id=<?= $k['id']; ?>" class="kategori-card glass">
-                    <div class="icon-box"><?= getKategoriIcon($k['nama_kategori']); ?></div>
-                    <h3><?= htmlspecialchars($k['nama_kategori']); ?></h3>
-                </a>
-                <?php endforeach; ?>
+            <div style="flex: 1; min-width: 200px;">
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem;">Kontak</h3>
+                <p style="color: #999; margin-bottom: 0.5rem;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> hello@sipariwisata.com</p>
+                <p style="color: #999;"><i class="fas fa-phone" style="margin-right: 10px;"></i> +62 812 3456 7890</p>
             </div>
 
         </div>
-    </section>
-
-
-    <style>
-    /* Kartu kategori */
-    .kategori-card {
-        padding: 1.8rem;
-        display: block;
-        text-align: center;
-        text-decoration: none;
-        border-radius: 16px;
-        color: #1c1c1e;
-        font-weight: 600;
-        font-size: 1.1rem;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
-        transition: transform .3s, box-shadow .3s;
-    }
-
-    .kategori-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
-    }
-    </style>
-
-
-
-    <!-- Footer Minimalis iOS Style -->
-    <footer>
-        <div class="container">
-            <p>© 2025 Sistem Informasi Pariwisata Daerah.</p>
+        <div style="border-top: 1px solid #333; margin-top: 3rem; padding-top: 2rem; text-align: center; color: #666; font-size: 0.9rem;">
+            &copy; 2025 SIPARIWISATA. All rights reserved.
         </div>
     </footer>
 
-    <!-- JavaScript untuk Efek Scroll-Aware Navbar -->
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const navbar = document.getElementById('main-navbar');
-
-        // Fungsi yang dipanggil saat event scroll terjadi
-        const handleScroll = () => {
-            // Tambahkan kelas 'scrolled' jika scrollY (posisi scroll vertikal) lebih dari 50px
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                // Hapus kelas 'scrolled' jika kembali ke atas
-                navbar.classList.remove('scrolled');
-            }
-        };
-
-        // Tambahkan event listener untuk scroll
-        window.addEventListener('scroll', handleScroll);
-
-        // Panggil sekali saat load untuk menangani jika halaman di-refresh dalam posisi scroll
-        handleScroll();
-    });
-    </script>
 </body>
-
 </html>

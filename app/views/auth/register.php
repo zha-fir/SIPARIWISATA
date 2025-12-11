@@ -4,63 +4,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrasi - Sistem Informasi Pariwisata</title>
-    <link href="public/sb-admin-2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-    <link href="public/sb-admin-2/css/sb-admin-2.min.css" rel="stylesheet">
+    <title>Daftar - SIPARIWISATA</title>
+    <!-- Font: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="public/css/landing.css">
+
+    <style>
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem; /* Add padding for small screens */
+        }
+
+        .auth-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .auth-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 2rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid #eee;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #000;
+            background: #fafafa;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            background: #000;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            background: #333;
+        }
+
+        .auth-links {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .auth-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 
-<body class="bg-gradient-info">
+<body>
 
-    <div class="container">
-        <div class="row justify-content-center">
+    <div class="auth-card">
+        
+        <a href="?c=Home&m=index" class="auth-logo">
+            <i class="far fa-circle"></i> SIPARIWISATA
+        </a>
 
-            <div class="col-xl-5 col-lg-6 col-md-8 mt-5">
+        <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;">Buat Akun</h2>
+        <p style="color: #666; margin-bottom: 2rem;">Bergabunglah untuk mulai menjelajah.</p>
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
-                    <div class="card-body p-5">
-                        <div class="text-center">
-                            <h1 class="h4 text-gray-900 mb-4">Buat Akun Baru</h1>
-                        </div>
+        <?php if (!empty($error)): ?>
+            <div class="alert alert-danger">
+                <?= $error; ?>
+            </div>
+        <?php endif; ?>
 
-                        <?php if (!empty($error)): ?>
-                        <div class="alert alert-danger text-center"><?= $error; ?></div>
-                        <?php endif; ?>
-
-                        <form class="user" action="?c=Auth&m=doRegister" method="POST">
-                            <div class="form-group">
-                                <input type="text" class="form-control form-control-user" name="nama"
-                                    placeholder="Nama Lengkap" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="email" class="form-control form-control-user" name="email"
-                                    placeholder="Alamat Email" required>
-                            </div>
-                            <div class="form-group">
-                                <input type="password" class="form-control form-control-user" name="password"
-                                    placeholder="Kata Sandi" required>
-                            </div>
-                            <button type="submit" class="btn btn-info btn-user btn-block">
-                                Daftar Akun
-                            </button>
-                        </form>
-                        <hr>
-                        <div class="text-center">
-                            <a class="small" href="?c=Auth&m=login">Sudah punya akun? Login!</a>
-                        </div>
-                        <div class="text-center">
-                            <a class="small" href="?c=Home&m=index">← Kembali ke Beranda</a>
-                        </div>
-                    </div>
-                </div>
-
+        <form action="?c=Auth&m=doRegister" method="POST">
+            <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" class="form-control" name="nama" placeholder="Nama Anda" required>
             </div>
 
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" placeholder="contoh@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-auth">Daftar Sekarang</button>
+        </form>
+
+        <div class="auth-links">
+            Sudah punya akun? <a href="?c=Auth&m=login">Masuk disini</a>
+            <br><br>
+            <a href="?c=Home&m=index" style="color: #999; font-weight: normal; font-size: 0.8rem;">
+                <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+            </a>
         </div>
+
     </div>
 
-    <script src="public/sb-admin-2/vendor/jquery/jquery.min.js"></script>
-    <script src="public/sb-admin-2/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="public/sb-admin-2/js/sb-admin-2.min.js"></script>
 </body>
-
 </html>
